@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AngelaCoronelAraúz</title> <!-- El nombre que tendra el URL -->
+
+  <!-- SEO -->
+  <meta name="description"
+    content="Portafolio de Angela Coronel Araúz, estudiante de Administración de Empresas. Conoce mis certificaciones, habilidades y proyectos.">
+  <meta name="author" content="Angela Coronel Araúz">
+  <meta name="keywords" content="Angela Coronel, portafolio, administración, certificaciones, habilidades, contacto">
+
+  <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+  <meta property="og:title" content="Portafolio de Angela Coronel Araúz">
+  <meta property="og:description"
+    content="Estudiante de Administración de Empresas. Conoce mis certificaciones, habilidades y proyectos.">
+  <meta property="og:image" content="https://tudominio.com/img/preview.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tudominio.com"> <!--Aun no tenemos dominio-->
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Portafolio de Angela Coronel Araúz">
+  <meta name="twitter:description"
+    content="Estudiante de Administración de Empresas. Conoce mis certificaciones, habilidades y proyectos.">
+  <meta name="twitter:image" content="https://tudominio.com/img/preview.jpg"> <!--No es necesario aun-->
+
+
+
+
+  <!-- Font Awesome -->
+  <!-- Libreria de Iconos Gratuitos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/maletin.png" sizes="32x32">
+
+</head>
+<!-- Aqui voy a escribir mucho texto, asi que preparate para leer -->
+<!--___Estructura Principal___-->
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /*___Menu Principal___*/
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: white;
+    border-bottom: 1px solid #f0f0f0;
+    z-index: 999;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+
+  /*___Imagen de Perfil___*/
+
+  .logo {
+    display: flex;
+    align-items: center;
+    /* centra verticalmente texto e imagen */
+  }
+
+  .logo h1 {
+    font-size: 1.2rem;
+    /* tamaño de letra más pequeño */
+    margin: 0;
+    /* elimina márgenes extra */
+    line-height: 1.2;
+    /* evita que se desplace verticalmente */
+  }
+
+  .profile-pic-container {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 14px;
+    /* separación entre imagen y texto */
+  }
+
+  .profile-pic {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  .main-pic {
+    opacity: 1;
+  }
+
+  .hover-pic {
+    opacity: 0;
+  }
+
+  .profile-pic-container:hover .main-pic {
+    opacity: 0;
+  }
+
+  .profile-pic-container:hover .hover-pic {
+    opacity: 1;
+  }
+
+  /**/
+  nav a {
+    text-decoration: none;
+    color: #2c2c2c;
+    font-weight: 600;
+    margin-left: 40px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #6a00ff;
+  }
+
+  section {
+    padding: 100px 40px;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  #home {
+    background: #f8f8f8;
+  }
+
+  #about {
+    background: #ffffff;
+  }
+
+  #projects {
+    background: #f0f0f0;
+  }
+
+  #contact {
+    background: #fafafa;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    color: #333;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #555;
+    max-width: 700px;
+  }
+
+  /*___Menu de Herramientas___*/
+
+  .social-sidebar {
+    position: fixed;
+    top: 40%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 10px 5px;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 998;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .social-sidebar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    color: #333;
+    font-size: 20px;
+    text-decoration: none;
+    margin: 5px 0;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+  }
+
+  .social-sidebar a:hover {
+    color: #000;
+    border-color: #000;
+    background-color: #eaeaea;
+  }
+
+  /*___Boton Modulo Home___*/
+
+  .btn-projects {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: #6a00ff;
+    color: #fff;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-projects:hover {
+    background-color: #5900d4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  /*___Modo Nocturno____*/
+
+  body.dark-mode .profile-pic-container img {
+    border: 2px solid white;
+    /* borde blanco */
+    box-sizing: border-box;
+    /* evita que cambie el tamaño total */
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+    /* opcional: brillo */
+  }
+
+  body.dark-mode {
+    background-color: #121212;
+    color: #eeeeee;
+  }
+
+  body.dark-mode header {
+    background-color: #1e1e1e;
+    color: #fff;
+    border-bottom: 1px solid #333;
+  }
+
+  body.dark-mode nav a {
+    color: #eee;
+  }
+
+  body.dark-mode nav a:hover {
+    color: #a970ff;
+  }
+
+  body.dark-mode section {
+    background-color: #1a1a1a;
+    color: #eee;
+  }
+
+  body.dark-mode .social-sidebar {
+    background-color: #1e1e1e;
+  }
+
+  body.dark-mode .social-sidebar a {
+    color: #ccc;
+  }
+
+  body.dark-mode .social-sidebar a:hover {
+    color: #fff;
+    border-color: #fff;
+    background-color: #333;
+  }
+
+  body.dark-mode .btn-projects {
+    background-color: #fff;
+    color: #1e1e1e;
+  }
+
+  body.dark-mode .btn-projects:hover {
+    background-color: #ddd;
+    color: #000;
+  }
+
+  body.dark-mode #home p {
+    color: #ccc;
+  }
+
+  body.dark-mode #about {
+    background-color: #121212;
+    color: #ccc;
+  }
+
+  body.dark-mode .skills span {
+    background-color: #333;
+    color: #eee;
+  }
+
+  body.dark-mode .skills span:hover {
+    background-color: #444;
+  }
+
+  body.dark-mode .timeline {
+    border-color: #bb86fc;
+  }
+
+  body.dark-mode .timeline-year {
+    background-color: #bb86fc;
+    color: #121212;
+  }
+
+  body.dark-mode .timeline-content {
+    background-color: #1e1e1e;
+    color: #ccc;
+  }
+
+  body.dark-mode .timeline-content p {
+    color: #aaa;
+  }
+
+  body.dark-mode #home h1 {
+    color: black;
+  }
+
+  body.dark-mode #home p {
+    color: black;
+  }
+
+  body.dark-mode header .profile-pic-container h1 {
+    color: #ffffff;
+  }
+
+  body.dark-mode .language-toggle i {
+    color: #ccc;
+  }
+
+  body.dark-mode .language-toggle:hover i {
+    color: #fff;
+  }
+
+  body.dark-mode .site-footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #333;
+  }
+
+  body.dark-mode .site-footer p {
+    color: #ccc;
+  }
+
+  body.dark-mode .footer-links a {
+    color: #ccc;
+  }
+
+  body.dark-mode .footer-links a:hover {
+    color: #bb86fc;
+  }
+
+
+  /*__MN_Actualizacion___*/
+
+  /* Texto general en modo oscuro */
+  body.dark-mode {
+    color: #e5e5e5;
+  }
+
+  /* Títulos y encabezados más claros */
+  body.dark-mode h1,
+  body.dark-mode h2,
+  body.dark-mode h3 {
+    color: #ffffff;
+  }
+
+  /* Párrafos en modo oscuro */
+  body.dark-mode p {
+    color: #e0e0e0;
+  }
+
+
+  /*___Modo Responsivo___*/
+
+  @media screen and (max-width: 1024px) {
+    section {
+      padding: 80px 30px;
+    }
+
+    header {
+      padding: 10px 30px;
+    }
+
+    .profile-pic-container h1 {
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      margin-left: 25px;
+      font-size: 0.9rem;
+    }
+
+    .btn-projects {
+      padding: 10px 20px;
+      font-size: 15px;
+    }
+  }
+
+  /*___Móviles y pantallas pequeñas___*/
+  @media screen and (max-width: 768px) {
+
+    /* MENU RESPONSIVO */
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      background-color: white;
+      position: absolute;
+      top: 70px;
+      right: 30px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links a {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .menu-toggle {
+      display: block;
+      cursor: pointer;
+      font-size: 24px;
+      color: #333;
+    }
+
+    header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Mostrar menú al activar */
+    .nav-links.active {
+      display: flex;
+    }
+
+    /* Botón de menú oculto por defecto */
+    .menu-toggle {
+      display: block;
+    }
+
+    /* Redes sociales se van al bottom center */
+    .social-sidebar {
+      top: auto;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      flex-direction: row;
+      border-radius: 10px;
+      padding: 5px 10px;
+    }
+
+    .social-sidebar a {
+      margin: 0 5px;
+      width: 40px;
+      height: 40px;
+    }
+
+    /* Ajustes de texto */
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .site-footer .footer-content {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footer-links a {
+      font-size: 1.1rem;
+      margin: 0 8px;
+    }
+  }
+
+  /*___Modulo Home___*/
+
+  #home {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .home-content {
+    max-width: 700px;
+  }
+
+  #home h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  #home p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 30px;
+  }
+
+  /*___Modulo About___*/
+
+  #about {
+    padding: 80px 20px;
+    background: #f9f9f9;
+    color: #333;
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .about-header h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+
+  .underline {
+    width: 50px;
+    height: 4px;
+    background-color: #6b46c1;
+    margin: 10px auto 20px;
+    border-radius: 5px;
+  }
+
+  .about-header p {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .about-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .about-left,
+  .about-right {
+    flex: 1 1 400px;
+  }
+
+  .about-left h3,
+  .about-right h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .about-left p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .btn-contact {
+    display: inline-block;
+    background-color: #6b46c1;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-contact:hover {
+    background-color: #4c2aaf;
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skills span {
+    background-color: #e0e0e0;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background 0.3s ease;
+  }
+
+  .skills span:hover {
+    background-color: #ccc;
+  }
+
+  /*___Modulo Certificados - TimeLine___*/
+
+  .certificates-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+  }
+
+  .certificates-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .certificates-header h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+
+  .certificates-header p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 4px solid #6a00ff;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 20px;
+  }
+
+  .timeline-year {
+    position: absolute;
+    left: -75px;
+    top: 0;
+    background-color: #6a00ff;
+    color: #fff;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 8px;
+  }
+
+  .timeline-content {
+    background-color: #f3f3f3;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .timeline-content h3 {
+    margin-bottom: 5px;
+    color: #333;
+  }
+
+  .timeline-content p {
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  /*___Boton Lenguaje___*/
+
+  .language-toggle i {
+    font-size: 24px;
+    /* Ajusta el tamaño del ícono */
+    color: #333;
+    /* Color del ícono */
+  }
+
+  /* Estilo adicional si deseas que el ícono cambie al pasar el ratón */
+  .language-toggle:hover i {
+    color: #6a00ff;
+    /* Color cuando el ratón está sobre el ícono */
+  }
+
+  @media screen and (min-width: 769px) {
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  .skills span {
+    cursor: grab;
+    transition: transform 0.2s ease;
+  }
+
+  .skills span:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+  }
+
+  h1,
+  h2,
+  p,
+  a {
+    transition: all 0.3s ease-in-out;
+  }
+
+  /*___Modulo FOOTER___*/
+  .site-footer {
+    background-color: #f5f5f5;
+    padding: 20px 40px;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .site-footer .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .site-footer p {
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  .footer-links a {
+    margin: 0 10px;
+    color: #333;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: #6a00ff;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    padding: 80px 20px;
+    text-align: center;
+    /* 🔥 esto centra todo el texto dentro */
+    background-color: #f8f8f8;
+    color: #333;
+  }
+
+  .contact-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  .contact-section>p {
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    text-align: center;
+    font-size: 1.1em;
+    color: #555;
+  }
+
+  form {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .form-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  label {
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border 0.3s, box-shadow 0.3s;
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: #0077cc;
+    box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.2);
+    outline: none;
+  }
+
+  button[type="submit"] {
+    background-color: #0077cc;
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+  }
+
+  button[type="submit"]:hover {
+    background-color: #005fa3;
+  }
+
+  .form-success {
+    margin-top: 20px;
+    color: green;
+    font-weight: bold;
+  }
+
+  /* Dark Mode Compatibility */
+  .dark-mode input,
+  .dark-mode textarea {
+    background-color: #222;
+    color: #eee;
+    border-color: #555;
+  }
+
+  .dark-mode input:focus,
+  .dark-mode textarea:focus {
+    background-color: #333;
+    border-color: #0099ff;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .form-grid {
+      flex-direction: column;
+    }
+  }
+
+  /* Animacion Linea de Tiempo */
+  .timeline-item {
+    opacity: 0;
+    transform: translateY(50px);
+    /* deslizamiento hacia arriba */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .timeline-item.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Menu Celular Nocturno*/
+  body.dark-mode .nav-links {
+    background-color: #1e1e1e;
+    /* Fondo oscuro */
+  }
+
+  body.dark-mode .nav-links a {
+    color: #eee;
+    /* Texto claro */
+  }
+
+  body.dark-mode .nav-links a:hover {
+    color: #bb86fc;
+    /* Color de hover en modo oscuro */
+  }
+
+  /* Boton Enviar Deshabilitado */
+  button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Mensaje de mantenimiento */
+  .form-disabled-msg {
+    margin-top: 10px;
+    color: orange;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  /*___Modo Tab___*/
+  /* Foco accesible SOLO al navegar con teclado */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #bb86fc;
+    /* color accesible */
+    outline-offset: 3px;
+  }
+
+  /* Versión modo oscuro */
+  body.dark-mode a:focus-visible,
+  body.dark-mode button:focus-visible,
+  body.dark-mode input:focus-visible,
+  body.dark-mode textarea:focus-visible {
+    outline: 3px solid #a970ff;
+  }
+
+  .certificates-gallery {
+    margin-top: 40px;
+  }
+
+  .certificates-gallery h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .gallery-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .gallery-item {
+    max-width: 220px;
+    text-align: center;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .gallery-item img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+
+  .modal-content {
+    display: block;
+    margin: auto;
+    max-width: 80%;
+    max-height: 80%;
+  }
+
+  .close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+
+</head>
+<!-- (1) Body : Es la estructura principal de nuestro sitio web, sin el body tendriamos una pagina en blanco -->
+
+<body>
+
+  <!-- Header -->
+  <!-- (2) Header : Nos ayudara a tener un menu y mostrar de manera mas presentable nuestro sitio web, no es necesario en algunos casos, pero para tener una mejor estructura lo tendremos -->
+  <!-- Header -->
+  <!-- Objetivos : Mensaje de error cuando no carge la imagen | Listo -->
+  <header>
+    <div class="logo">
+      <div class="profile-pic-container">
+        <img src="img/img_profile_1.png" alt="Foto de perfil de Angela Coronel" class="profile-pic main-pic">
+        <img src="img/pato_hover.jpg" alt="Foto alternativa de Angela Coronel" class="profile-pic hover-pic">
+      </div>
+      <h1>Angela Coronel Araúz</h1>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#home" data-i18n="hb1">Inicio</a>
+      <a href="#about" data-i18n="ab1">Sobre Mi</a>
+      <a href="#certificates" data-i18n="ac1">Certificaciones</a>
+      <a href="#contacto" data-i18n="aco1">Contacto</a>
+    </nav>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <!-- (2) Div : Lo usaremos para un mini menu lateral que nos de acceso a las redes sociales y al cambio de color-->
+  <!-- Redes Sociales + Botón de Modo Oscuro -->
+  <div class="social-sidebar">
+    <a href="https://www.linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://www.instagram.com/angiecily?igsh=MWozMjQyazBjdGk5bA==" target="_blank" title="Instagram"><i
+        class="fab fa-instagram"></i></a>
+    <a href="https://github.com/angelacoronelarauz-ux" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    <!-- Botón de Traduccion -->
+    <a href="#" title="Traducción" class="language-toggle" onclick="event.preventDefault(); toggleLanguage();">
+      <i class="fas fa-language"></i>
+    </a>
+    <!-- Botón de modo oscuro -->
+    <a href="#" onclick="event.preventDefault(); toggleDarkMode();" title="Modo oscuro 🌙">
+      <i class="fas fa-moon"></i>
+    </a>
+  </div>
+
+  <!-- Secciones -->
+  <section id="home">
+    <div class="home-content">
+      <h1 data-i18n="ht1">Hola, Yo soy Angela Coronel</h1>
+      <p data-i18n="hp1">
+        Soy estudiante de Administración de Empresas, a punto de dar el siguiente paso hacia mi carrera profesional.
+        Este es mi portafolio web, donde comparto mi crecimiento y proyectos.
+      </p>
+      <a href="#certificates" class="btn-projects" data-i18n="hbt1">Ver Certificados</a>
+    </div>
+  </section>
+
+  <!--Crear un Div Como separador | Pendiente -->
+
+  <section id="about">
+    <div class="about-container">
+      <div class="about-header">
+        <h2 data-i18n="ab1">Sobre Mi</h2>
+        <div class="underline"></div>
+        <p class="text-about-me" data-i18n="amp1">
+          Aquí encontrarás más información sobre mí, mi experiencia<br />
+        <p>y las habilidades que me definen.</p>
+        </p>
+      </div>
+
+      <div class="about-content">
+        <!-- Left Column -->
+        <div class="about-left">
+          <h3 data-i18n="ab_title">¡Conóceme!</h3>
+
+          <p data-i18n="ab_p1">
+            Soy estudiante de <strong>Administración de Empresas</strong>, comprometida con dar siempre lo mejor de mí.
+            Me esfuerzo por alcanzar la excelencia académica y me defino como una persona respetuosa, amigable y
+            sociable. En mi tiempo libre disfruto compartir con mi familia, cuidar a mis mascotas y expresarme a través
+            de la música, el canto y el baile. Puedes consultar mis logros en la sección de
+            <strong>Certificados</strong>.
+          </p>
+
+          <p data-i18n="ab_p2">
+            También me gusta compartir mis logros y aprendizajes a lo largo de mi camino académico y personal a través
+            de mis <strong>Redes Sociales</strong>, como
+            <a href="#" target="_blank"><strong style="color: #6b46c1;">Linkedin</strong></a> y
+            <a href="https://www.instagram.com/angiecily?igsh=MWozMjQyazBjdGk5bA==" target="_blank"><strong
+                style="color: #6b46c1;">Instagram</strong></a>.
+          </p>
+
+          <p data-i18n="ab_p3">
+            Estoy abierta a <strong>Oportunidades Laborales</strong> donde pueda aportar, seguir aprendiendo y
+            desarrollarme profesionalmente. Si consideras que mi perfil encaja con alguna vacante, <strong>no dudes en
+              contactarme.</strong>
+          </p>
+          <a href="#contacto" class="btn-contact" data-i18n="ab_c">Contacto</a>
+          <a href="ruta/a/tu-cv.pdf" class="btn-contact" download data-i18n="ab_cv">Descargar CV</a>
+        </div>
+
+        <!-- Right Column -->
+        <div class="about-right">
+          <h3 data-i18n="ab_st">Mis Habilidades</h3>
+          <div class="skills">
+            <span draggable="true" data-i18n="ab_s1">Ingles Intermedio/C1</span>
+            <span draggable="true" data-i18n="ab_s2">Trabajo en Equipo</span>
+            <span draggable="true" data-i18n="ab_s3">Buena Comunicacion</span>
+            <span draggable="true" data-i18n="ab_s4">Aprendizaje Rapido</span>
+            <span draggable="true" data-i18n="ab_s5">Conocimientos en Computacion</span>
+            <span draggable="true" data-i18n="ab_s6">Microsoft Word</span>
+            <span draggable="true" data-i18n="ab_s7">Microsoft Excel</span>
+            <span draggable="true" data-i18n="ab_s8">Canvas</span>
+            <span draggable="true" data-i18n="ab_s9">Flexible a Cambios</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificados -->
+
+  <section id="certificates">
+    <div class="certificates-container">
+      <div class="certificates-header">
+        <h2 data-i18n="c_h1">Certificados</h2>
+        <div class="underline"></div>
+        <p data-i18n="c_p1">
+          Aquí podrás encontrar mis certificados obtenidos en cursos, talleres y programas de formación que respaldan
+          mis habilidades técnicas y profesionales.
+        </p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-year">12/2024</div>
+          <div class="timeline-content">
+            <h3 data-i18n="c_cert1">Certificado Trabajo de Campo mediante el NAE</h3>
+            <p data-i18n="c_desc1">Certificado por Universidad UNIVALLE. Por la participación y contribución durante el
+              trabajo de campo realizado mediante el NAE para la empresa <strong>Raizant</strong></p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">12/2024</div>
+          <div class="timeline-content">
+            <h3 data-i18n="c_cert2">Certificado Trabajo de Campo mediante el NAE</h3>
+            <p data-i18n="c_desc2">Certificado por Universidad UNIVALLE. Por la participación y contribución durante el
+              trabajo de campo realizado mediante el NAE para la empresa <strong>La Sierra</strong></p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">12/2024</div>
+          <div class="timeline-content">
+            <h3 data-i18n="c_cert3">Certificado Trabajo de Campo mediante el NAE</h3>
+            <p data-i18n="c_desc3">Certificado por Universidad UNIVALLE. Por la participación y contribución durante el
+              trabajo de campo realizado mediante el NAE para el estudio y la efectivización de la comunicación interna
+              de la <strong>Universidad Privada del Valle</strong></p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">12/2024</div>
+          <div class="timeline-content">
+            <h3 data-i18n="c_cert4">Certificado Trabajo de Campo mediante el NAE</h3>
+            <p data-i18n="c_desc4">Certificado por Universidad UNIVALLE. Por la participación y contribución durante el
+              trabajo de campo realizado mediante el NAE para la empresa <strong>NeuroInvest</strong></p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">06/2025</div>
+          <div class="timeline-content">
+            <h3 data-i18n="c_cert5">Certificado Spelling Challenge</h3>
+            <p data-i18n="c_desc5">Certificado por Universidad UNIVALLE. Por la participación y contribución durante el
+              <strong>Spelling Challenge</strong> 01/2025
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">03/2025</div>
+          <div class="timeline-content">
+            <h3 data-i18n="c_cert6">Certificado Sociedad Científica de Administración de Empresas</h3>
+            <p data-i18n="c_desc6">Certificado por Universidad UNIVALLE. Por su incorporación como <strong>secretario de
+                deporte y cultura de la sociedad científica de administración de empresas</strong></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Galería de certificados -->
+      <div class="certificates-gallery">
+        <h3>Vista previa de certificados</h3>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="img/c1.jpg" alt="Certificado Curso de Excel" onclick="openModal(this.src)">
+            <p>Curso de Excel<br><small>Universidad Nacional</small></p>
+          </div>
+          <div class="gallery-item">
+            <img src="img/c2.jfif" alt="Certificación de Gestión" onclick="openModal(this.src)">
+            <p>Certificación de Gestión<br><small>Instituto de Certificación</small></p>
+          </div>
+          <div class="gallery-item">
+            <img src="img/c3.jfif" alt="Curso de Marketing Digital" onclick="openModal(this.src)">
+            <p>Curso de Marketing Digital<br><small>Google</small></p>
+          </div>
+          <div class="gallery-item">
+            <img src="img/c4.jfif" alt="Curso de Marketing Digital" onclick="openModal(this.src)">
+            <p>Curso de Marketing Digital<br><small>Google</small></p>
+          </div>
+          <div class="gallery-item">
+            <img src="img/c5.jfif" alt="Curso de Marketing Digital" onclick="openModal(this.src)">
+            <p>Curso de Marketing Digital<br><small>Google</small></p>
+          </div>
+          <div class="gallery-item">
+            <img src="img/c6.jpg" alt="Curso de Marketing Digital" onclick="openModal(this.src)">
+            <p>Curso de Marketing Digital<br><small>Google</small></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal para ver imagen en grande -->
+      <div id="imgModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+      </div>
+
+
+
+
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact-section">
+    <h2 data-i18n="con_c1">Contáctame</h2>
+    <p data-i18n="con_p1">¿Tienes un proyecto o una idea? Estoy lista para escucharte. ¡Envíame un mensaje y conectemos!
+    </p>
+
+    <form id="contact-form" action="https://formspree.io/f/mpwlogjp" method="POST">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name" data-i18n="con_no"><span>👤</span> Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre" required data-i18n-placeholder="ph_name">
+        </div>
+
+        <div class="form-group">
+          <label for="email" data-i18n="con_co"><span>📧</span> Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="Tu correo" required data-i18n-placeholder="ph_email">
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="message" data-i18n="con_me"><span>💬</span> Mensaje</label>
+        <textarea id="message" name="message" placeholder="Tu mensaje..." rows="5" required
+          data-i18n-placeholder="ph_message"></textarea>
+      </div>
+
+      <button type="submit" disabled>📨 Enviar mensaje</button>
+      <p class="form-disabled-msg">⚠️ Formulario temporalmente en mantenimiento</p>
+
+      <p id="form-success" class="form-success" style="display:none;">✅ ¡Gracias! Tu mensaje ha sido enviado.</p>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>© 2025 Angela Coronel Araúz</p>
+      <div class="footer-links">
+        <a href="mailto:Angela.coronel.arauz@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/angelacoronelarauz-ux" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!--___Script___-->
+
+  <!--___Menu de Barra Movil___-->
+  <script>
+    function toggleMenu() {
+      const nav = document.querySelector('.nav-links');
+      nav.classList.toggle('active');
+    }
+  </script>
+
+  <!--___Boton Modo Nocturno___-->
+  <script>
+    if (!localStorage.getItem('theme')) {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark-mode');
+      }
+
+      // Escuchar cambios en el modo del sistema
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (!localStorage.getItem('theme')) { // Solo si no hay preferencia guardada
+          if (e.matches) {
+            document.body.classList.add('dark-mode');
+          } else {
+            document.body.classList.remove('dark-mode');
+          }
+        }
+      });
+    }
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+  </script>
+
+  <!--___Animacion Scroll___-->
+  <script>
+    function smoothScrollTo(targetId, duration = 800) {
+      const target = document.querySelector(targetId);
+      if (!target) return;
+
+      const startY = window.pageYOffset;
+      const targetY = target.getBoundingClientRect().top + startY;
+      const distance = targetY - startY;
+      let startTime = null;
+
+      function animation(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const run = easeInOutQuad(timeElapsed, startY, distance, duration);
+        window.scrollTo(0, run);
+        if (timeElapsed < duration) requestAnimationFrame(animation);
+      }
+
+      function easeInOutQuad(t, b, c, d) {
+        t /= d / 2;
+        if (t < 1) return c / 2 * t * t + b;
+        t--;
+        return -c / 2 * (t * (t - 2) - 1) + b;
+      }
+
+      requestAnimationFrame(animation);
+    }
+
+    // Detecta TODOS los enlaces internos con href="#..."
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault(); // Previene el salto instantáneo
+          smoothScrollTo(targetId, 800); // Desplazamiento suave
+        }
+      });
+    });
+  </script>
+
+  <!--___Boton cambio de idioma___-->
+  <script>
+    const translations = {
+      es: {
+        //Menu Bar
+        hb1: 'Inicio',
+        ab1: 'Sobre Mi',
+        ac1: 'Certificaciones',
+        aco1: 'Contacto',
+        // Home
+        ht1: 'Hola, Yo soy Angela Coronel',
+        hp1: 'Soy estudiante de Administración de Empresas, a punto de dar el siguiente paso hacia mi carrera profesional. Este es mi portafolio web, donde comparto mi crecimiento y proyectos.',
+        hbt1: 'Ver Certificados',
+        // About Me
+        amt1: 'Sobre Mi',
+        amp1: 'Aquí encontrarás más información sobre mí, mi experiencia',
+        amp2: 'y las habilidades que me definen',
+        // About Me _ Button
+        ab_c: 'Contacto',
+        ab_cv: 'Descargar CV',
+        // About Me _ Skills
+        ab_st: 'Mis Habilidades',
+        ab_s1: 'Ingles Intermedio/C1',
+        ab_s2: 'Trabajo en Equipo',
+        ab_s3: 'Buena Comunicacion',
+        ab_s4: 'Aprendizaje Rapido',
+        ab_s5: 'Conocimientos en Computacion',
+        ab_s6: 'Microsoft Word',
+        ab_s7: 'Microsof Excel',
+        ab_s8: 'Canvas',
+        ab_s9: 'Flexibe a Cambios',
+        // About Me _ Me
+        ab_title: '¡Conóceme!',
+        ab_p1: 'Soy estudiante de <strong>Administración de Empresas</strong>, comprometida con dar siempre lo mejor de mí. Me esfuerzo por alcanzar la excelencia académica y me defino como una persona respetuosa, amigable y sociable. En mi tiempo libre disfruto compartir con mi familia, cuidar a mis mascotas y expresarme a través de la música, el canto y el baile. Puedes consultar mis logros en la sección de <strong>Certificados</strong>.',
+        ab_p2: 'También me gusta compartir mis logros y aprendizajes a lo largo de mi camino académico y personal a través de mis <strong>Redes Sociales</strong>, como <a href="#" target="_blank"><strong style="color: #6b46c1;">Linkedin</strong></a> y <a href="https://www.instagram.com/angiecily?igsh=MWozMjQyazBjdGk5bA==" target="_blank"><strong style="color: #6b46c1;">Instagram</strong></a>.',
+        ab_p3: 'Estoy abierta a <strong>Oportunidades Laborales</strong> donde pueda aportar, seguir aprendiendo y desarrollarme profesionalmente. Si consideras que mi perfil encaja con alguna vacante, <strong>no dudes en contactarme.</strong>',
+        // Certificate _
+        c_h1: 'Certificados',
+        c_p1: 'Aquí podrás encontrar mis certificados obtenidos en cursos, talleres y programas de formación que respaldan mis habilidades técnicas y profesionales.',
+        //
+        // Certificados en español (ya en tu HTML, pero listos para estructurar con data-i18n)
+        c_cert1: 'Certificado Trabajo de Campo mediante el NAE',
+        c_desc1: 'Certificado por Universidad UNIVALLE. Por la participación y contribución durante el trabajo de campo realizado mediante el NAE para la empresa <strong>Raizant</strong>.',
+        c_cert2: 'Certificado Trabajo de Campo mediante el NAE',
+        c_desc2: 'Certificado por Universidad UNIVALLE. Por la participación y contribución durante el trabajo de campo realizado mediante el NAE para la empresa <strong>La Sierra</strong>.',
+        c_cert3: 'Certificado Trabajo de Campo mediante el NAE',
+        c_desc3: 'Certificado por Universidad UNIVALLE. Por la participación y contribución durante el trabajo de campo realizado mediante el NAE para el estudio y la efectivización de la comunicación interna de la <strong>Universidad Privada del Valle</strong>.',
+        c_cert4: 'Certificado Trabajo de Campo mediante el NAE',
+        c_desc4: 'Certificado por Universidad UNIVALLE. Por la participación y contribución durante el trabajo de campo realizado mediante el NAE para la empresa <strong>NeuroInvest</strong>.',
+        c_cert5: 'Certificado Spelling Challenge',
+        c_desc5: 'Certificado por Universidad UNIVALLE. Por la participación y contribución durante el <strong>Spelling Challenge</strong> 01/2025.',
+        c_cert6: 'Certificado Sociedad Científica de Administración de Empresas',
+        c_desc6: 'Certificado por Universidad UNIVALLE. Por su incorporación como <strong>secretaria de deporte y cultura</strong> de la Sociedad Científica de Administración de Empresas.',
+        // Contac _
+        con_c1: 'Contáctame',
+        con_p1: '¿Tienes un proyecto o una idea? Estoy lista para escucharte. ¡Envíame un mensaje y conectemos!',
+        //
+        con_no: ' <span>👤</span> Nombre',
+        con_co: ' <span>📧</span> Correo electrónico',
+        con_me: ' <span>💬</span> Mensaje',
+        //
+        ph_name: 'Tu nombre',
+        ph_email: 'Tu correo',
+        ph_message: 'Tu mensaje...',
+
+
+
+      },
+      en: {
+        //Menu Bar
+        hb1: 'Home',
+        ab1: 'About Me',
+        ac1: 'Certificates',
+        aco1: 'Contact',
+        // Home
+        ht1: 'Hi, I Am Angela Coronel',
+        hp1: 'I am a Business Administration student, about to take the next step in my professional career. This is my web portfolio, where I share my growth and projects.',
+        hbt1: 'Certificates',
+        // About me
+        amt1: 'About Me',
+        amp1: 'Here you will find more information about me, my experience',
+        amp2: 'and the skills that define me.',
+        // About me _ Button
+        ab_c: 'Contact',
+        ab_cv: 'CV Download',
+        // Aboye me _ Skills
+        ab_st: 'My Skills',
+        ab_s1: 'English/C1',
+        ab_s2: 'Teamwork',
+        ab_s3: 'Good Communication Skills',
+        ab_s4: 'Fast Learning',
+        ab_s5: 'Computer literacy',
+        ab_s6: 'Microsoft Word',
+        ab_s7: 'Microsof Excel',
+        ab_s8: 'Canvas',
+        ab_s9: 'Flexibility to Change',
+        // About Me _ Me
+        ab_title: 'Get to know me!',
+        ab_p1: 'I am a <strong>Business Administration</strong> student, committed to always giving my best. I strive for academic excellence and define myself as a respectful, friendly, and sociable person. In my free time, I enjoy spending time with my family, taking care of my pets, and expressing myself through music, singing, and dancing. You can check out my achievements in the <strong>Certificates</strong> section.',
+        ab_p2: 'I also enjoy sharing my achievements and learnings throughout my academic and personal journey through my <strong>Social Media</strong>, such as <a href="#" target="_blank"><strong style="color: #6b46c1;">LinkedIn</strong></a> and <a href="https://www.instagram.com/angiecily?igsh=MWozMjQyazBjdGk5bA==" target="_blank"><strong style="color: #6b46c1;">Instagram</strong></a>.',
+        ab_p3: 'I am open to <strong>Job Opportunities</strong> where I can contribute, continue learning, and grow professionally. If you think my profile fits a vacancy, <strong>don’t hesitate to contact me.</strong>',
+        // Certificate _
+        c_h1: 'Certificates',
+        c_p1: 'Here you can find my certificates for courses, workshops, and training programs that attest to my technical and professional skills.',
+        // Contac _
+        con_c1: 'Contact me',
+        con_p1: 'Do you have a project or an idea? Im ready to hear from you. Send me a message and lets connect!',
+        //
+        // Certificados traducidos
+        c_cert1: 'Certificate of Field Work through NAE',
+        c_desc1: 'Certified by Universidad UNIVALLE. For participation and contribution during the field work carried out through NAE for the company <strong>Raizant</strong>.',
+        c_cert2: 'Certificate of Field Work through NAE',
+        c_desc2: 'Certified by Universidad UNIVALLE. For participation and contribution during the field work carried out through NAE for the company <strong>La Sierra</strong>.',
+        c_cert3: 'Certificate of Field Work through NAE',
+        c_desc3: 'Certified by Universidad UNIVALLE. For participation and contribution during the field work carried out through NAE for the study and improvement of internal communication at <strong>Universidad Privada del Valle</strong>.',
+        c_cert4: 'Certificate of Field Work through NAE',
+        c_desc4: 'Certified by Universidad UNIVALLE. For participation and contribution during the field work carried out through NAE for the company <strong>NeuroInvest</strong>.',
+        c_cert5: 'Spelling Challenge Certificate',
+        c_desc5: 'Certified by Universidad UNIVALLE. For participation and contribution during the <strong>Spelling Challenge</strong> 01/2025.',
+        c_cert6: 'Certificate of the Scientific Society of Business Administration',
+        c_desc6: 'Certified by Universidad UNIVALLE. For joining as <strong>Secretary of Sports and Culture</strong> of the Scientific Society of Business Administration.',
+        //
+        con_no: ' <span>👤</span> Name',
+        con_co: '<span>📧</span> Email',
+        con_me: '<span>💬</span> Message',
+        ph_name: 'Your name',
+        ph_email: 'Your email',
+        ph_message: 'Your message...',
+      }
+    };
+    let currentLang = 'es'; // Idioma actual
+    const languageButton = document.querySelector('.language-toggle');
+
+    function updateLanguage(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      // Soporte para placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang][key]) {
+          el.setAttribute('placeholder', translations[lang][key]);
+        }
+      });
+    }
+
+    // Cambiar el idioma al hacer clic en el ícono de traducción
+    languageButton.addEventListener('click', () => {
+      currentLang = currentLang === 'es' ? 'en' : 'es'; // Alternar entre español e inglés
+      updateLanguage(currentLang); // Actualizar el idioma
+    });
+
+    // Inicializar con el idioma actual
+    updateLanguage(currentLang);
+  </script>
+
+  <!-- Efecto interactivo -->
+  <script>
+    const skills = document.querySelector('.skills');
+    let draggedItem = null;
+
+    skills.addEventListener('dragstart', e => {
+      if (e.target.tagName === 'SPAN') {
+        draggedItem = e.target;
+        e.dataTransfer.effectAllowed = 'move';
+      }
+    });
+
+    skills.addEventListener('dragover', e => {
+      e.preventDefault();
+      const target = e.target;
+      if (target.tagName === 'SPAN' && target !== draggedItem) {
+        const bounding = target.getBoundingClientRect();
+        const offset = bounding.y + bounding.height / 2;
+        if (e.clientY - offset > 0) {
+          target.after(draggedItem);
+        } else {
+          target.before(draggedItem);
+        }
+      }
+    });
+
+    skills.addEventListener('drop', e => {
+      e.preventDefault();
+      draggedItem = null;
+    });
+  </script>
+
+  <!-- Mensaje al Enviar un Correo -->
+  <script>
+    const form = document.getElementById('contact-form');
+    const successMessage = document.getElementById('form-success');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        form.reset();
+        successMessage.style.display = 'block';
+      } else {
+        alert('Hubo un error al enviar el mensaje. Intenta de nuevo.');
+      }
+    });
+  </script>
+
+  <!--Animacion Linea de Tiempo-->
+  <script>
+    const timelineItems = document.querySelectorAll('.timeline-item');
+
+    function revealTimelineItems() {
+      const triggerBottom = window.innerHeight * 0.85;
+
+      timelineItems.forEach(item => {
+        const boxTop = item.getBoundingClientRect().top;
+
+        if (boxTop < triggerBottom) {
+          item.classList.add('show');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealTimelineItems);
+    window.addEventListener('load', revealTimelineItems); // Ejecuta al cargar
+  </script>
+
+
+  <script>
+    function openModal(src) {
+      document.getElementById("imgModal").style.display = "block";
+      document.getElementById("modalImage").src = src;
+    }
+
+    function closeModal() {
+      document.getElementById("imgModal").style.display = "none";
+    }
+  </script>
+
+
+</body>
+
+</html>
